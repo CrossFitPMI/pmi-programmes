@@ -85,6 +85,24 @@
   .tagline-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(28px, 7vw, 48px); text-transform: uppercase; letter-spacing: -0.5px; color: var(--white); line-height: 1.05; margin-bottom: 6px; }
   .tagline-title span { color: var(--red); }
   .tagline-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+
+  /* Collapsible programme groups */
+  .group { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 10px; overflow: hidden; background: var(--bg); }
+  .group-head { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 17px 18px; min-height: 58px; background: var(--card2); -webkit-tap-highlight-color: transparent; transition: background .2s; }
+  .group-head::-webkit-details-marker { display: none; }
+  .group-head:hover { background: #1e1e1e; }
+  .group-head:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+  .group-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .group-name { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--red); }
+  .group-dots { display: inline-flex; gap: 4px; }
+  .group-dots i { display: block; width: 8px; height: 8px; border-radius: 50%; }
+  .group-count { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .group-chev { color: var(--muted); font-size: 15px; transition: transform .25s; }
+  .group[open] .group-head { border-bottom: 1px solid var(--border); }
+  .group[open] .group-chev { transform: rotate(180deg); color: var(--white); }
+  .group-body { padding: 12px 12px 2px; }
+  @media (max-width: 340px) { .group-dots { display: none; } .group-head { gap: 10px; padding: 16px 14px; } }
+  @media (prefers-reduced-motion: reduce) { .group-chev, .group-head { transition: none; } }
 </style>
 </head>
 <body>
@@ -118,9 +136,16 @@
     <div class="card-arrow">›</div>
   </a>
 
-  <!-- OLYMPIC WEIGHTLIFTING -->
-  <div class="section-label">Olympic Weightlifting</div>
+  <!-- ALL PROGRAMMES — collapsible groups -->
+  <div class="section-label">Browse Programmes</div>
 
+  <details class="group" data-group="olympic-weightlifting">
+    <summary class="group-head">
+      <span class="group-text"><span class="group-name">Olympic Weightlifting</span><span class="group-count">3 programmes</span></span>
+      <span class="group-dots" aria-hidden="true"><i class="acc-green"></i><i class="acc-purple"></i></span>
+      <span class="group-chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi-weightlifting/">
     <div class="card-accent acc-green"></div>
     <div class="card-body">
@@ -150,10 +175,16 @@
     </div>
     <div class="card-arrow">›</div>
   </a>
+    </div>
+  </details>
 
-  <!-- STRENGTH -->
-  <div class="section-label">Strength</div>
-
+  <details class="group" data-group="strength">
+    <summary class="group-head">
+      <span class="group-text"><span class="group-name">Strength</span><span class="group-count">3 programmes</span></span>
+      <span class="group-dots" aria-hidden="true"><i class="acc-green"></i><i class="acc-indigo"></i><i class="acc-pink"></i></span>
+      <span class="group-chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi_squat_program/">
     <div class="card-accent acc-green"></div>
     <div class="card-body">
@@ -183,10 +214,16 @@
     </div>
     <div class="card-arrow">›</div>
   </a>
+    </div>
+  </details>
 
-  <!-- GYMNASTICS -->
-  <div class="section-label">Gymnastics Skills</div>
-
+  <details class="group" data-group="gymnastics-skills">
+    <summary class="group-head">
+      <span class="group-text"><span class="group-name">Gymnastics Skills</span><span class="group-count">5 programmes</span></span>
+      <span class="group-dots" aria-hidden="true"><i class="acc-gold"></i><i class="acc-bronze"></i><i class="acc-teal"></i><i class="acc-blue"></i><i class="acc-green"></i></span>
+      <span class="group-chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi_bar_muscleup/">
     <div class="card-accent acc-gold"></div>
     <div class="card-body">
@@ -237,10 +274,16 @@
     </div>
     <div class="card-arrow">›</div>
   </a>
+    </div>
+  </details>
 
-  <!-- RUNNING & ENDURANCE -->
-  <div class="section-label">Running &amp; Endurance</div>
-
+  <details class="group" data-group="running-and-endurance">
+    <summary class="group-head">
+      <span class="group-text"><span class="group-name">Running &amp; Endurance</span><span class="group-count">3 programmes</span></span>
+      <span class="group-dots" aria-hidden="true"><i class="acc-silver"></i><i class="acc-yellow"></i></span>
+      <span class="group-chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi-10k/">
     <div class="card-accent acc-silver"></div>
     <div class="card-body">
@@ -270,10 +313,16 @@
     </div>
     <div class="card-arrow">›</div>
   </a>
+    </div>
+  </details>
 
-  <!-- CONDITIONING -->
-  <div class="section-label">Conditioning &amp; WODs</div>
-
+  <details class="group" data-group="conditioning-and-wods">
+    <summary class="group-head">
+      <span class="group-text"><span class="group-name">Conditioning &amp; WODs</span><span class="group-count">4 programmes</span></span>
+      <span class="group-dots" aria-hidden="true"><i class="acc-orange"></i><i class="acc-red"></i></span>
+      <span class="group-chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi_dball_workouts/">
     <div class="card-accent acc-orange"></div>
     <div class="card-body">
@@ -313,10 +362,16 @@
     </div>
     <div class="card-arrow">›</div>
   </a>
+    </div>
+  </details>
 
-  <!-- RECOVERY -->
-  <div class="section-label">Injury &amp; Recovery</div>
-
+  <details class="group" data-group="injury-and-recovery">
+    <summary class="group-head">
+      <span class="group-text"><span class="group-name">Injury &amp; Recovery</span><span class="group-count">2 programmes</span></span>
+      <span class="group-dots" aria-hidden="true"><i class="acc-red"></i></span>
+      <span class="group-chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/ow-my-arm/">
     <div class="card-accent acc-red"></div>
     <div class="card-body">
@@ -336,10 +391,16 @@
     </div>
     <div class="card-arrow">›</div>
   </a>
+    </div>
+  </details>
 
- 
-  <!-- PREGNANCY -->
-  <div class="section-label">Pregnancy</div>
+  <details class="group" data-group="pregnancy">
+    <summary class="group-head">
+      <span class="group-text"><span class="group-name">Pregnancy</span><span class="group-count">1 programme</span></span>
+      <span class="group-dots" aria-hidden="true"><i class="acc-pink"></i></span>
+      <span class="group-chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="group-body">
  
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi-pregnancy/">
     <div class="card-accent acc-pink"></div>
@@ -350,11 +411,16 @@
     </div>
     <div class="card-arrow">›</div>
   </a>
- 
+    </div>
+  </details>
 
-  <!-- NUTRITION & TRACKING -->
-  <div class="section-label">Nutrition &amp; Tracking</div>
-
+  <details class="group" data-group="nutrition-and-tracking">
+    <summary class="group-head">
+      <span class="group-text"><span class="group-name">Nutrition &amp; Tracking</span><span class="group-count">4 programmes</span></span>
+      <span class="group-dots" aria-hidden="true"><i class="acc-blue"></i><i class="acc-green"></i></span>
+      <span class="group-chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi_body_comp/">
     <div class="card-accent acc-blue"></div>
     <div class="card-body">
@@ -393,6 +459,8 @@
     </div>
     <div class="card-arrow">›</div>
   </a>
+    </div>
+  </details>
 
 </div>
 
@@ -401,5 +469,21 @@
   <div class="tagline-sub">CrossFit PMI · Members Programme</div>
 </div>
 
+<script>
+{
+  /* Remember which groups a member left open (this phone only) */
+  const KEY = 'pmi-hub-open';
+  let open = [];
+  try { open = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  const groups = document.querySelectorAll('details.group');
+  groups.forEach(g => {
+    if (open.includes(g.dataset.group)) g.open = true;
+    g.addEventListener('toggle', () => {
+      const now = [...groups].filter(x => x.open).map(x => x.dataset.group);
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+}
+</script>
 </body>
 </html>
