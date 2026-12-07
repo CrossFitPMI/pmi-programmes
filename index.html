@@ -88,18 +88,19 @@
 
   /* Collapsible programme groups */
   .group { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 10px; overflow: hidden; background: var(--bg); }
-  .group-head { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 17px 18px; min-height: 58px; background: var(--card2); -webkit-tap-highlight-color: transparent; transition: background .2s; }
+  .group-head { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 18px 16px 18px 18px; min-height: 72px; background: var(--card2); -webkit-tap-highlight-color: transparent; transition: background .2s; }
   .group-head::-webkit-details-marker { display: none; }
   .group-head:hover { background: #1e1e1e; }
   .group-head:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
   .group-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .group-name { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--red); }
+  .group-name { font-family: 'Barlow Condensed', sans-serif; font-size: 21px; font-weight: 800; letter-spacing: 2px; line-height: 1.15; text-transform: uppercase; color: var(--red); }
   .group-dots { display: inline-flex; gap: 4px; }
   .group-dots i { display: block; width: 8px; height: 8px; border-radius: 50%; }
-  .group-count { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
-  .group-chev { color: var(--muted); font-size: 15px; transition: transform .25s; }
+  .group-count { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .group-chev { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--red); background: var(--red-dim); color: var(--white); display: flex; align-items: center; justify-content: center; transition: transform .25s, background .2s; }
+  .group-head:hover .group-chev { background: rgba(232,35,26,0.25); }
   .group[open] .group-head { border-bottom: 1px solid var(--border); }
-  .group[open] .group-chev { transform: rotate(180deg); color: var(--white); }
+  .group[open] .group-chev { transform: rotate(180deg); background: var(--red); }
   .group-body { padding: 12px 12px 2px; }
   @media (max-width: 340px) { .group-dots { display: none; } .group-head { gap: 10px; padding: 16px 14px; } }
   @media (prefers-reduced-motion: reduce) { .group-chev, .group-head { transition: none; } }
@@ -143,7 +144,7 @@
     <summary class="group-head">
       <span class="group-text"><span class="group-name">Olympic Weightlifting</span><span class="group-count">3 programmes</span></span>
       <span class="group-dots" aria-hidden="true"><i class="acc-green"></i><i class="acc-purple"></i></span>
-      <span class="group-chev" aria-hidden="true">▾</span>
+      <span class="group-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi-weightlifting/">
@@ -182,7 +183,7 @@
     <summary class="group-head">
       <span class="group-text"><span class="group-name">Strength</span><span class="group-count">3 programmes</span></span>
       <span class="group-dots" aria-hidden="true"><i class="acc-green"></i><i class="acc-indigo"></i><i class="acc-pink"></i></span>
-      <span class="group-chev" aria-hidden="true">▾</span>
+      <span class="group-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi_squat_program/">
@@ -221,7 +222,7 @@
     <summary class="group-head">
       <span class="group-text"><span class="group-name">Gymnastics Skills</span><span class="group-count">5 programmes</span></span>
       <span class="group-dots" aria-hidden="true"><i class="acc-gold"></i><i class="acc-bronze"></i><i class="acc-teal"></i><i class="acc-blue"></i><i class="acc-green"></i></span>
-      <span class="group-chev" aria-hidden="true">▾</span>
+      <span class="group-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi_bar_muscleup/">
@@ -229,7 +230,7 @@
     <div class="card-body">
       <div class="card-top"><span class="card-title">Bar Muscle-Up Programme</span><span class="card-tag tag-gold">Gymnastics</span></div>
       <div class="card-desc">4-week progressive drill programme towards your Bar Muscle-Up. 4 sessions per week, under 20 minutes each. Video demos on every drill.</div>
-      <div class="card-meta"><span class="card-meta-item">4 Weeks</span><span class="card-meta-item">4 Days / Week</span><span class="card-meta-item">Beginner – Intermediate</span></div>
+      <div class="card-meta"><span class="card-meta-item">4 Weeks</span><span class="card-meta-item">4 Days / Week</span><span class="card-meta-item">Beginner – RX</span></div>
     </div>
     <div class="card-arrow">›</div>
   </a>
@@ -281,7 +282,7 @@
     <summary class="group-head">
       <span class="group-text"><span class="group-name">Running &amp; Endurance</span><span class="group-count">3 programmes</span></span>
       <span class="group-dots" aria-hidden="true"><i class="acc-silver"></i><i class="acc-yellow"></i></span>
-      <span class="group-chev" aria-hidden="true">▾</span>
+      <span class="group-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi-10k/">
@@ -320,7 +321,7 @@
     <summary class="group-head">
       <span class="group-text"><span class="group-name">Conditioning &amp; WODs</span><span class="group-count">4 programmes</span></span>
       <span class="group-dots" aria-hidden="true"><i class="acc-orange"></i><i class="acc-red"></i></span>
-      <span class="group-chev" aria-hidden="true">▾</span>
+      <span class="group-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi_dball_workouts/">
@@ -369,7 +370,7 @@
     <summary class="group-head">
       <span class="group-text"><span class="group-name">Injury &amp; Recovery</span><span class="group-count">2 programmes</span></span>
       <span class="group-dots" aria-hidden="true"><i class="acc-red"></i></span>
-      <span class="group-chev" aria-hidden="true">▾</span>
+      <span class="group-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/ow-my-arm/">
@@ -398,7 +399,7 @@
     <summary class="group-head">
       <span class="group-text"><span class="group-name">Pregnancy</span><span class="group-count">1 programme</span></span>
       <span class="group-dots" aria-hidden="true"><i class="acc-pink"></i></span>
-      <span class="group-chev" aria-hidden="true">▾</span>
+      <span class="group-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="group-body">
  
@@ -418,7 +419,7 @@
     <summary class="group-head">
       <span class="group-text"><span class="group-name">Nutrition &amp; Tracking</span><span class="group-count">4 programmes</span></span>
       <span class="group-dots" aria-hidden="true"><i class="acc-blue"></i><i class="acc-green"></i></span>
-      <span class="group-chev" aria-hidden="true">▾</span>
+      <span class="group-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="group-body">
   <a class="prog-card" href="https://crossfitpmi.github.io/pmi_body_comp/">
